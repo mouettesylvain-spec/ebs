@@ -1,0 +1,69 @@
+---
+title: Supported Linux distributions
+description: Which Linux distributions EBS was tested on, what works on each, and the known limits of older ones.
+sidebar:
+  order: 4
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+EBS is a Python package installed with [uv](https://docs.astral.sh/uv/), which brings its own
+Python, so it does not depend on the distribution's `python3`. What does depend on the
+distribution is a handful of system tools: `git`, `bash` and coreutils everywhere, and for some
+features `ssh-keygen`, `bwrap`, `strace` and `munge`.
+
+## Status
+
+Tested on 2026-12-12 with `scripts/distro_matrix.sh`: the whole unit, integration and end-to-end
+suite (about 4 300 tests, including every tutorial on this site) in a container of each
+distribution, as a non-root user, with uv's Python 3.13 and PostgreSQL 17.
+
+| Distribution | glibc | Status | Notes |
+| --- | --- | --- | --- |
+| Ubuntu 24.04 LTS | 2.39 | ✅ supported | all tests pass |
+| Ubuntu 22.04 LTS | 2.35 | ✅ supported | all tests pass |
+| Ubuntu 20.04 LTS | 2.31 | ⚠️ works, limits | runs EBS; see [older distributions](#older-distributions). Out of standard support since 2025 |
+| Debian 12 (bookworm) | 2.36 | ✅ supported | all tests pass |
+| Debian 11 (bullseye) | 2.31 | ⛔ not tested | end of LTS (August 2026): its package repositories are archived |
+| RHEL / AlmaLinux / Rocky 9 | 2.34 | ✅ supported | all tests pass (AlmaLinux 9.9) |
+| CentOS Stream 9 | 2.34 | ✅ supported | all tests pass |
+| CentOS Stream 10 (RHEL 10) | 2.39 | ✅ supported | all tests pass |
+| RHEL / AlmaLinux / Rocky 8 | 2.28 | ⚠️ works, limits | no release signing (OpenSSH 8.0); see [older distributions](#older-distributions) |
+| Fedora 45 | 2.44 | ✅ supported | all tests pass |
+| openSUSE Leap 15.6 / SLES 15 SP6 | 2.38 | ✅ supported | EBS passes; only the test suite's stand-in Questa tools fail (see below) |
+| openSUSE Tumbleweed | 2.44 | ✅ supported | all tests pass |
+| Arch Linux | 2.44 | ✅ supported | all tests pass |
+| Ubuntu 24.04 on WSL2 (Windows) | 2.39 | ✅ supported | development machine of the project; the containers above ran on its kernel (5.15) |
+
+“All tests pass” means every test that could run there passed. The skipped ones (16 to 34 per
+distribution) need things a plain container does not have: Docker for the S3 store, unprivileged
+user namespaces or `bwrap` for the sandbox, `strace`, `shellcheck`, real Verilator, a real
+SLURM cluster or EDA licenses. Those are covered by CI and the nightly runs, not by this matrix.
+
+## Older distributions
+
+These are the only differences found, and what to do about them.
+
+| Distribution | Affects | Why | Workaround |
+| --- | --- | --- | --- |
+| EL 8 | `ebs release attest`, `ebs release verify-signature` | they sign with `ssh-keygen -Y`, which needs OpenSSH ≥ 8.2; EL 8 ships 8.0 | sign on an EL 9 host, or install a newer OpenSSH and point `PATH` at it |
+| Ubuntu 20.04, EL 8 | running the test suite only | the tests create repositories with `git init -b` (git ≥ 2.28) and read certificates with `openssl x509 -ext` (OpenSSL 3) | none needed for EBS itself: the git commands EBS runs exist since git 2.15 |
+| EL 8, Leap 15 | running the test suite only | the stand-in Questa tools in `tests/fakes/` are `python3` scripts run with `PATH=/usr/bin:/bin`, and these distributions' `python3` is 3.6 | install a newer `python3` (e.g. `python3.11`) as `/usr/bin/python3` on the test machine |
+
+<Aside type="note" title="Compute nodes">
+The same applies to compute nodes, which run `ebs-runner`: install it with uv there too (same
+version as the login nodes). The sandbox needs `bwrap` and unprivileged user namespaces, or
+Apptainer; [Execution](/ebs/concepts/execution/) explains the fallback.
+</Aside>
+
+## Run the matrix yourself
+
+```sh
+EBS_TEST_PG_URL=postgresql+psycopg://user:pw@localhost:5432/postgres \
+  scripts/distro_matrix.sh                       # every distribution above
+scripts/distro_matrix.sh rockylinux:9 debian:13  # or any image with bash and a package manager
+```
+
+It needs Docker, network access and a PostgreSQL server reachable from the host network. It
+copies your working tree into each container, installs the few system packages the tests use,
+runs the suite as a non-root user and prints one table row per image (logs are kept in `$OUT`).

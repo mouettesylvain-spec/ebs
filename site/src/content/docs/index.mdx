@@ -28,6 +28,13 @@ import RepoFile from '../../components/RepoFile.astro';
   <Gains />
 </Section>
 
+<Section eyebrow="Watch" title="EBS in five minutes." lead="Action keys, the shared cache, the CAS, SLURM dispatch, releases and the dashboard, shown on real lint runs of Ibex and CVA6.">
+  <video class="ebs-overview not-content" controls preload="metadata" poster="/ebs/video/ebs-overview.jpg">
+    <source src="/ebs/video/ebs-overview.mp4" type="video/mp4" />
+    <track kind="chapters" src="/ebs/video/ebs-overview.vtt" srclang="en" label="Chapters" default />
+  </video>
+</Section>
+
 <Section eyebrow="How it works" title="Plan, look up, run only what missed." lead="Every action gets a digest of everything that can change its result. Hits cost one database lookup; misses are dispatched, run in a clean sandbox and stored.">
   <ExecutionScene />
 </Section>
@@ -51,6 +58,7 @@ import RepoFile from '../../components/RepoFile.astro';
 </Section>
 
 <style>{`
+  .ebs-overview { display: block; width: 100%; border-radius: var(--ebs-radius-l); background: #000; }
   .cta { text-align: center; font-size: var(--ebs-text-lead); }
   .cta a { color: var(--ebs-accent); text-decoration: none; font-weight: 500; }
 `}</style>
