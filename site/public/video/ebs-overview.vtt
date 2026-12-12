@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+Title
+
+00:00:09.000 --> 00:00:31.000
+The problem: timestamps rebuild everything
+
+00:00:31.000 --> 00:00:57.000
+The action key
+
+00:00:57.000 --> 00:01:21.000
+Flows and matrices
+
+00:01:21.000 --> 00:01:48.000
+The metadata service
+
+00:01:48.000 --> 00:02:18.000
+Content-addressed store and domains
+
+00:02:18.000 --> 00:02:38.000
+Early cutoff
+
+00:02:38.000 --> 00:03:08.000
+Results on CVA6 and Ibex
+
+00:03:08.000 --> 00:03:36.000
+Dispatch on SLURM
+
+00:03:36.000 --> 00:04:03.000
+Releases, channels and provenance
+
+00:04:03.000 --> 00:04:29.000
+The dashboard
+
+00:04:29.000 --> 00:04:51.000
+Editor and CI integrations
+
+00:04:51.000 --> 00:05:05.000
+Recap

@@ -19,6 +19,42 @@ licenses, team releases and provenance.
 
 <MakeVsEbsScene />
 
+## Watch the overview
+
+Five minutes, no sound needed: every idea on this page, shown on real lint runs of
+[lowRISC Ibex](https://github.com/lowRISC/ibex) and [OpenHW CVA6](https://github.com/openhwgroup/cva6),
+with the database rows, CAS paths, SLURM job arrays and dashboard they produced.
+
+<video class="not-content" style={{ width: "100%", borderRadius: "14px" }} controls preload="metadata" poster="/ebs/video/ebs-overview.jpg">
+    <source src="/ebs/video/ebs-overview.mp4" type="video/mp4" />
+    <track kind="chapters" src="/ebs/video/ebs-overview.vtt" srclang="en" label="Chapters" default />
+  </video>
+
+<details>
+<summary>Chapters</summary>
+
+| Time | Chapter |
+| --- | --- |
+| 0:09 | The problem: timestamps rebuild everything |
+| 0:31 | The action key |
+| 0:57 | Flows and matrices |
+| 1:21 | The metadata service |
+| 1:48 | Content-addressed store and domains |
+| 2:18 | Early cutoff |
+| 2:38 | Results on CVA6 and Ibex |
+| 3:08 | Dispatch on SLURM |
+| 3:36 | Releases, channels and provenance |
+| 4:03 | The dashboard |
+| 4:29 | Editor and CI integrations |
+| 4:51 | Recap |
+
+The numbers were measured on one workstation with the local executor (lint only) and SLURM
+dispatch was captured on FakeSlurm, the cluster double of the test suite. How the video was made
+and where each number comes from: [`site/video/README.md`](https://github.com/mouettesylvain-spec/ebs/blob/main/site/video/README.md).
+Ibex is Apache-2.0 and CVA6 is under the Solderpad Hardware License 0.51; only file names,
+digests, timings and lint verdicts appear, no design source.
+</details>
+
 ## What changes compared to Make
 
 | | Make | EBS |

@@ -23,11 +23,25 @@ class _Ready:
         return None
 
 
+# Python 3.13 renamed these reason phrases (http.HTTPStatus), which FastAPI copies into response
+# descriptions; pin the 3.13 wording so the document is the same on every supported Python.
+_PHRASES: dict[str, str] = {"413": "Content Too Large", "422": "Unprocessable Content"}
+
+
 def openapi() -> dict[str, object]:
     deps = ServiceDeps(
         store=InMemoryMetadataStore(), authenticator=ChainAuthenticator(), readiness=_Ready()
     )
-    return create_app(deps).openapi()
+    doc = create_app(deps).openapi()
+    paths: dict[str, dict[str, dict[str, object]]] = doc.get("paths", {})
+    for operations in paths.values():
+        for operation in operations.values():
+            responses = operation.get("responses")
+            if isinstance(responses, dict):
+                for code, phrase in _PHRASES.items():
+                    if isinstance(responses.get(code), dict):
+                        responses[code]["description"] = phrase
+    return doc
 
 
 def main(argv: list[str]) -> int:
