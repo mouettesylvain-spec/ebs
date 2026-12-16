@@ -13,11 +13,11 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
     # keep in sync with push below. The site has its own workflow (site.yml); its start/ and
     # tutorials/ pages are re-included because tests/e2e/test_docs.py runs them.
-    paths: ["**", "!docs/**", "!**/*.md", "!.claude/**", "!site/**",
+    paths: ["**", "!docs/**", "!**/*.md", "!.claude/**", "!.agents/**", "!site/**",
             "site/src/content/docs/start/**", "site/src/content/docs/tutorials/**"]
   push:
     branches: [main]
-    paths: ["**", "!docs/**", "!**/*.md", "!.claude/**", "!site/**",
+    paths: ["**", "!docs/**", "!**/*.md", "!.claude/**", "!.agents/**", "!site/**",
             "site/src/content/docs/start/**", "site/src/content/docs/tutorials/**"]
 
 permissions:

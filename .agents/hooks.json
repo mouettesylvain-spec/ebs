@@ -1,0 +1,39 @@
+{
+  "ebs-guardrails": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|read_file|edit_file|write_file|view_file|write_to_file|replace_file_content|multi_replace_file_content",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ../scripts/agy_pre_tool.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "ebs-format": {
+    "PostToolUse": [
+      {
+        "matcher": "edit_file|write_file|replace_file_content|write_to_file|multi_replace_file_content",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "../scripts/agy-format.sh",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  },
+  "ebs-stop-check": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 ../scripts/agy_stop_check.py",
+        "timeout": 600
+      }
+    ]
+  }
+}
