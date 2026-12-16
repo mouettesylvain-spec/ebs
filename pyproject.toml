@@ -72,7 +72,7 @@ packages = ["src/ebs"]
 line-length = 100
 target-version = "py311"
 src = ["src", "tests", "scripts", "examples/rule-plugin/src"]
-extend-exclude = ["docs", ".claude", "site"]  # design docs hold illustrative, not runnable, code
+extend-exclude = ["docs", ".claude", ".agents", "site"]  # design docs hold illustrative, not runnable, code
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM", "PT", "RUF", "S602", "S604", "S605"]
